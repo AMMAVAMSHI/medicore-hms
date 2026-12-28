@@ -1,5 +1,18 @@
-[data-theme='dark'] { --bg: #0d1517; --surface: #152225; --ink: #e6f0ef; --muted: #93a9ad; --line: #263a3e; color-scheme: dark; }
-[data-theme='dark'] [data-role] { --brand-soft: #1f3338; }
+/* Dark theme colours */
+[data-theme='dark'] {
+  --bg: #0d1517; --surface: #152225; --ink: #e6f0ef; --muted: #93a9ad; --line: #263a3e;
+  --danger: #ff9b90; --danger-soft: #3b1d1b;
+  --warn: #f5c36b; --warn-soft: #3a2c14;
+  --ok: #2f9e6b; --ok-soft: #143424;
+  --info: #9cc4f5; --info-soft: #172c45;
+  color-scheme: dark;
+}
+[data-theme='dark'], [data-theme='dark'] [data-role] { --brand-soft: #1f3338; }
+[data-theme='dark'] .sidebar { background: #0a1012; border-right: 1px solid var(--line); }
+[data-theme='dark'] :is(.avatar, .stat svg) { color: #8fe3d6; }
+.modal, input, select, textarea { background: var(--surface); color: var(--ink); }
+
+/* Animations and transitions */
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes pop { from { opacity: 0; transform: scale(.95); } }
 main > * { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; }
@@ -14,11 +27,14 @@ input, select, textarea { transition: border-color .2s, box-shadow .2s; }
 input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--brand-soft); }
 .sidebar nav a { transition: background .2s, transform .2s; }
 .sidebar nav a:hover { transform: translateX(4px); }
+
+/* Top bar and notifications */
 .topbar { position: relative; display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 8px; padding: 8px 16px 0; }
 .round { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
-.count { position: absolute; top: -4px; right: -4px; background: var(--danger); color: #fff; font-size: 11px; border-radius: 9px; padding: 1px 6px; animation: pop .3s; }
+.count { position: absolute; top: -4px; right: -4px; background: #d92d20; color: #fff; font-size: 11px; border-radius: 9px; padding: 1px 6px; animation: pop .3s; }
 .tray { position: absolute; top: 54px; right: 16px; width: min(340px, 90%); max-height: 360px; overflow: auto; z-index: 20; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); animation: pop .2s; }
 .tray p { margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--line); }
 .tray p.new { border-left: 3px solid var(--brand); }
 .tray small { display: block; color: var(--muted); }
+
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }

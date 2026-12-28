@@ -7,8 +7,10 @@ React (Vite) frontend, Spring Boot 3.5 (Java 21) REST API, Docker.
 
 ```bash
 docker compose up --build
+
 ```
 
+Open http://localhost:3000.
 Open http://localhost:3000.
 
 ## Run for development
