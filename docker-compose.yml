@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: hms
+      POSTGRES_USER: hms
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-hms_local_dev}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hms -d hms"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/hms
+      SPRING_DATASOURCE_USERNAME: hms
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-hms_local_dev}
+      JWT_SECRET: ${JWT_SECRET:-}
+      APP_SEED_DEMO: ${APP_SEED_DEMO:-true}
+      APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Kolkata}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      # Bound to this machine only, because demo accounts have a public password.
+      - "127.0.0.1:3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  db-data:
