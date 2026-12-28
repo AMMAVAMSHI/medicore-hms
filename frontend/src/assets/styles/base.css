@@ -1,0 +1,23 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+body { font-family: var(--font); background: var(--bg); color: var(--ink); font-size: 14.5px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+h1 { font-size: 1.65rem; letter-spacing: -0.02em; line-height: 1.2; }
+h2 { font-size: 1.05rem; }
+h3 { font-size: 1rem; }
+a { color: var(--brand); font-weight: 600; }
+ul { list-style: none; padding: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent); outline-offset: 2px; }
+.muted { color: var(--muted); }
+.center { text-align: center; }
+
+input:not([type='checkbox']), select, textarea {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface);
+}
+input:focus, select:focus, textarea:focus { border-color: var(--brand); }
+
+@media print {
+  .sidebar, .menu-btn, .actions, .toast { display: none !important; }
+  .shell { display: block !important; }
+  .card { box-shadow: none !important; break-inside: avoid; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

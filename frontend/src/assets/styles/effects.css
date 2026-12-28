@@ -1,0 +1,24 @@
+[data-theme='dark'] { --bg: #0d1517; --surface: #152225; --ink: #e6f0ef; --muted: #93a9ad; --line: #263a3e; color-scheme: dark; }
+[data-theme='dark'] [data-role] { --brand-soft: #1f3338; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.95); } }
+main > * { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; }
+main tbody tr { animation: rise .35s both; transition: background .2s; }
+main tbody tr:hover { background: var(--brand-soft); }
+.card { transition: transform .25s, box-shadow .25s; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgb(0 0 0 / 12%); }
+button { transition: transform .15s, filter .2s, background .2s; }
+button:hover:not(:disabled) { filter: brightness(1.07); }
+button:active:not(:disabled) { transform: scale(.96); }
+input, select, textarea { transition: border-color .2s, box-shadow .2s; }
+input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px var(--brand-soft); }
+.sidebar nav a { transition: background .2s, transform .2s; }
+.sidebar nav a:hover { transform: translateX(4px); }
+.topbar { position: relative; display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 8px; padding: 8px 16px 0; }
+.round { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+.count { position: absolute; top: -4px; right: -4px; background: var(--danger); color: #fff; font-size: 11px; border-radius: 9px; padding: 1px 6px; animation: pop .3s; }
+.tray { position: absolute; top: 54px; right: 16px; width: min(340px, 90%); max-height: 360px; overflow: auto; z-index: 20; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); animation: pop .2s; }
+.tray p { margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.tray p.new { border-left: 3px solid var(--brand); }
+.tray small { display: block; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
