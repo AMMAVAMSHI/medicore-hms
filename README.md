@@ -13,6 +13,7 @@ Open http://localhost:3000.
 
 ## Run for development
 
+
 Needs Java 21, Maven 3.9+ and Node 22+.
 
 ```bash
